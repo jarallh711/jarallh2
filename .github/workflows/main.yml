@@ -30,16 +30,10 @@ jobs:
         sudo apt install -y git zip unzip python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev cmake libffi-dev libssl-dev
         pip3 install --upgrade buildozer cython virtualenv
 
-    - name: Setup Android SDK
-      uses: android-actions/setup-android@v3
-      env:
-        # هذا السطر يتجاوز فحص إصدار الجافا الذي أوقف البناء
-        SKIP_JDK_VERSION_CHECK: 'true'
-
-    - name: Install Android Build Tools
+    - name: Install Android SDK packages
       run: |
-        sdkmanager "build-tools;33.0.2" "platform-tools"
-        yes | sdkmanager --licenses
+        yes | sdkmanager --licenses || true
+        sdkmanager "platform-tools" "build-tools;33.0.2"
 
     - name: Build with Buildozer
       run: |
@@ -51,3 +45,4 @@ jobs:
       with:
         name: SolHelper-APK
         path: bin/*.apk
+        
