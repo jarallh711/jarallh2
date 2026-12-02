@@ -7,7 +7,7 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04 # مهم جداً: استخدمنا إصدار 22.04 لأن Buildozer لا يدعم 24.04 بشكل مستقر
 
     steps:
     - name: Checkout repository
@@ -16,18 +16,20 @@ jobs:
     - name: Set up Python
       uses: actions/setup-python@v5
       with:
-        python-version: '3.10' # Buildozer يعمل بشكل أفضل مع 3.10
+        python-version: '3.10'
 
     - name: Install dependencies
       run: |
         sudo apt update
-        sudo apt install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev
+        # قمنا بإزالة libtinfo5 واستبدالها بالحزم المتوافقة
+        sudo apt install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev cmake libffi-dev libssl-dev
         pip3 install --upgrade buildozer cython virtualenv
 
     - name: Build with Buildozer
       run: |
-        # إذا لم يكن ملف buildozer.spec موجوداً، سيقوم بإنشائه تلقائياً
+        # إنشاء ملف الإعدادات إذا لم يكن موجوداً
         if [ ! -f buildozer.spec ]; then buildozer init; fi
+        # بدء عملية البناء (قد تستغرق وقتاً طويلاً)
         buildozer -v android debug
 
     - name: Upload APK
