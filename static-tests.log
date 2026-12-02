@@ -1,0 +1,13 @@
+test_bounded_crop_stays_inside_visible_strip (test_crop_geometry.OverlapGeometry.test_bounded_crop_stays_inside_visible_strip) ... ok
+test_legacy_crop_crosses_annotated_boundary (test_crop_geometry.OverlapGeometry.test_legacy_crop_crosses_annotated_boundary) ... ok
+test_both_masks_are_bounded (test_integration.Integration.test_both_masks_are_bounded) ... ok
+test_fixture_uses_actual_short_strip (test_integration.Integration.test_fixture_uses_actual_short_strip) ... ok
+test_four_classes_really_modified (test_integration.Integration.test_four_classes_really_modified) ... ok
+test_full_face_unmodified_path (test_integration.Integration.test_full_face_unmodified_path) ... ok
+test_previous_report_before_clear (test_integration.Integration.test_previous_report_before_clear) ... ok
+test_very_short_is_rejected (test_integration.Integration.test_very_short_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK
